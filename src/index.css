@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Pink gradient background colors */
+    --gradient-start: 340 60% 97%;
+    --gradient-end: 340 55% 92%;
+    
+    /* Main background - soft pink */
+    --background: 340 60% 97%;
+    --foreground: 195 56% 27%;
+
+    /* Card - pure white */
+    --card: 0 0% 100%;
+    --card-foreground: 195 56% 27%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 195 56% 27%;
+
+    /* Primary - deep teal for contrast */
+    --primary: 195 56% 27%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - soft pink accent */
+    --secondary: 340 40% 94%;
+    --secondary-foreground: 195 56% 27%;
+
+    /* Muted - light pink */
+    --muted: 340 30% 95%;
+    --muted-foreground: 195 30% 45%;
+
+    /* Accent - pastel pink */
+    --accent: 340 45% 90%;
+    --accent-foreground: 195 56% 27%;
+
+    /* Option colors */
+    --option: 195 30% 95%;
+    --option-hover: 195 35% 90%;
+    --option-selected: 195 40% 85%;
+    --option-foreground: 195 56% 27%;
+
+    /* Question highlight */
+    --question: 195 25% 92%;
+    --question-foreground: 195 56% 27%;
+
+    /* Progress bar */
+    --progress-active: 195 56% 27%;
+    --progress-inactive: 195 20% 85%;
+
+    /* Pill badge */
+    --pill: 195 25% 95%;
+    --pill-foreground: 195 40% 35%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* UI elements */
+    --border: 340 30% 90%;
+    --input: 340 30% 90%;
+    --ring: 195 56% 27%;
+
+    --radius: 0.75rem;
+    --radius-lg: 2.25rem;
+
+    /* Shadows */
+    --shadow-card: 0 25px 50px -12px rgba(29, 92, 107, 0.08), 0 12px 24px -8px rgba(29, 92, 107, 0.04);
+    --shadow-option: 0 2px 8px rgba(29, 92, 107, 0.06);
+    --shadow-option-hover: 0 4px 16px rgba(29, 92, 107, 0.1);
+    --shadow-button: 0 4px 14px rgba(29, 92, 107, 0.15);
+  }
+
+  .dark {
+    --background: 195 40% 8%;
+    --foreground: 340 60% 95%;
+    --card: 195 35% 12%;
+    --card-foreground: 340 60% 95%;
+    --primary: 340 55% 75%;
+    --primary-foreground: 195 40% 8%;
+    --secondary: 195 30% 18%;
+    --secondary-foreground: 340 60% 95%;
+    --muted: 195 30% 18%;
+    --muted-foreground: 340 30% 70%;
+    --accent: 195 30% 18%;
+    --accent-foreground: 340 60% 95%;
+    --border: 195 30% 20%;
+    --input: 195 30% 20%;
+    --ring: 340 55% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(180deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
+    min-height: 100vh;
+  }
+
+  .quiz-card {
+    background: hsl(var(--card));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .pill-badge {
+    background: hsl(var(--pill));
+    color: hsl(var(--pill-foreground));
+    border-radius: 9999px;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .option-button {
+    background: hsl(var(--option));
+    color: hsl(var(--option-foreground));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-option);
+    transition: all 0.2s ease;
+  }
+
+  .option-button:hover {
+    background: hsl(var(--option-hover));
+    box-shadow: var(--shadow-option-hover);
+    transform: translateY(-2px);
+  }
+
+  .option-button.selected {
+    background: hsl(var(--option-selected));
+    box-shadow: var(--shadow-option-hover);
+  }
+
+  .question-box {
+    background: hsl(var(--question));
+    color: hsl(var(--question-foreground));
+    border-radius: var(--radius);
+  }
+
+  .submit-button {
+    background: hsl(var(--card));
+    color: hsl(var(--primary));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-button);
+    transition: all 0.2s ease;
+  }
+
+  .submit-button:hover {
+    background: hsl(var(--secondary));
+    transform: translateY(-1px);
+  }
+
+  .progress-segment {
+    height: 4px;
+    border-radius: 2px;
+    transition: background-color 0.3s ease;
+  }
+
+  .progress-active {
+    background: hsl(var(--progress-active));
+  }
+
+  .progress-inactive {
+    background: hsl(var(--progress-inactive));
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+}
